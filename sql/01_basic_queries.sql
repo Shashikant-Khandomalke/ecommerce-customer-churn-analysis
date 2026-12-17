@@ -75,3 +75,45 @@ SELECT
 FROM customers
 GROUP BY PreferedOrderCat
 ORDER BY churn_rate DESC;
+
+SELECT
+	PreferredPaymentMode,
+	COUNT(*) AS customers,
+    ROUND(AVG(Churn)*100,2) AS churn_rate
+FROM customers
+GROUP BY PreferredPaymentMode
+HAVING churn_rate > 16.84
+ORDER BY churn_rate DESC;
+
+SELECT
+	COUNT(*) AS customers,
+    SUM(Churn) AS churned,
+    ROUND(AVG(Churn)*100,2) AS churn_rate
+FROM customers
+WHERE MaritalStatus = 'Single' AND Tenure <= 3;
+
+SELECT
+	HighRiskSegment,
+    COUNT(*) AS customers,
+    SUM(Churn) AS churned,
+    ROUND(AVG(Churn)*100,2) AS churn_rate
+FROM customers
+GROUP BY HighRiskSegment;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
