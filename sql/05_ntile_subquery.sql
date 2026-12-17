@@ -42,3 +42,7 @@ SELECT
 FROM base
 GROUP BY tenure_group, cashback_level
 ORDER BY tenure_group, cashback_level;
+
+-- Finding: churn falls as cashback rises (25.07% in the lowest quartile vs 10.95% in the highest).
+-- But tenure and cashback are correlated (r = 0.47). Within tenure groups the gap is about 1 pt
+-- (4-12, 13+) or reversed (0-3), so the overall effect is mostly explained by tenure.
